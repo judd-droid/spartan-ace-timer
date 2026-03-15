@@ -1,0 +1,571 @@
+:root {
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+    --primary-color: #38bdf8;
+    --secondary-color: #818cf8;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-family: 'Outfit', sans-serif;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top right, #1e293b, #0f172a);
+    overflow: hidden;
+}
+
+.app-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background Glow */
+.app-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.header-input-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    /* Balanced spacing */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.transparent-header-input {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 1.5rem;
+    font-weight: 200;
+    letter-spacing: 1px;
+    text-align: center;
+    width: 100%;
+    outline: none;
+    opacity: 0.9;
+    padding-right: 20px;
+    /* Space for icon */
+}
+
+.edit-icon {
+    position: absolute;
+    right: 1.5rem;
+    /* Moved further right */
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.3;
+    /* Visible by default but faint */
+    transition: opacity 0.2s, color 0.2s;
+    pointer-events: none;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.header-input-wrapper:hover .edit-icon,
+.transparent-header-input:focus+.edit-icon {
+    opacity: 1;
+}
+
+.transparent-header-input:focus {
+    opacity: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Timer Display */
+.timer-display {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring__circle-bg {
+    stroke: rgba(255, 255, 255, 0.1);
+}
+
+.progress-ring__circle {
+    stroke: var(--primary-color);
+    stroke-dasharray: 880;
+    /* 2 * PI * 140 */
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.1s linear;
+    filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.4));
+}
+
+.time-text {
+    position: absolute;
+    font-size: 4.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+
+.btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 1rem;
+    border-radius: 50%;
+    transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn svg {
+    width: 32px;
+    height: 32px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #0f172a;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+    transform: scale(1.1);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    transform: scale(1.2);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-tertiary {
+    color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-tertiary:hover {
+    color: var(--text-color);
+    transform: rotate(90deg);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Setup Panel */
+.setup-panel {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.input-group {
+    width: 100%;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 0.8rem;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition-speed);
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    background: rgba(0, 0, 0, 0.3);
+    border-color: var(--primary-color);
+}
+
+.time-inputs {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+}
+
+.time-field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 30%;
+}
+
+.time-field input {
+    width: 100%;
+    text-align: center;
+    padding: 0.8rem 0.2rem;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 1.2rem;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+.time-field input::-webkit-outer-spin-button,
+.time-field input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+.time-field input:focus {
+    border-color: var(--primary-color);
+}
+
+.time-field label {
+    font-size: 0.6rem;
+    margin-top: 0.3rem;
+    opacity: 0.5;
+    letter-spacing: 1px;
+}
+
+.sound-settings {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.sound-settings select {
+    flex: 2;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+.volume-control {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 0 0.8rem;
+    height: 100%;
+    /* Match select height roughly */
+    min-height: 42px;
+    /* Fallback */
+}
+
+.volume-control svg {
+    margin-right: 0.5rem;
+    opacity: 0.7;
+}
+
+.volume-control input[type=range] {
+    flex: 1;
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Custom Range Slider Styling */
+.volume-control input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: var(--text-color);
+    cursor: pointer;
+    margin-top: -5px;
+    /* You need to specify a margin in Chrome, but in Firefox and IE it is automatic */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.volume-control input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+}
+
+.volume-control input[type=range]:focus {
+    background: transparent;
+    border: none;
+}
+
+/* Checkbox Group */
+.checkbox-group {
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    margin-right: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.checkbox-label input[type="checkbox"]:checked+.checkmark {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.checkbox-label input[type="checkbox"]:checked+.checkmark::after {
+    content: '✓';
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.checkbox-label:hover .checkmark {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.btn-text {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-family);
+    font-weight: 600;
+    transition: all 0.2s;
+    background: var(--primary-color);
+    color: #0f172a;
+}
+
+.btn-text:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.btn-text.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-text.secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Presets Dropdown Row */
+.presets-row {
+    width: 100%;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.presets-dropdown {
+    flex: 1;
+    padding: 0.6rem 0.8rem;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 0.9rem;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1em;
+}
+
+.presets-dropdown:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.btn-icon {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ef4444;
+}
+
+.preset-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+    border: 1px solid transparent;
+}
+
+.preset-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.preset-info {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    flex: 1;
+}
+
+.preset-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.preset-details {
+    font-size: 0.75rem;
+    opacity: 0.6;
+    margin-top: 0.1rem;
+}
+
+.preset-delete {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: color 0.2s;
+}
+
+.preset-delete:hover {
+    color: #ef4444;
+}
+
+.preset-delete svg {
+    width: 18px;
+    height: 18px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    /* Stacked vertically */
+    align-items: center;
+    gap: 0.2rem;
+    /* Reduced gap even more */
+    opacity: 0.6;
+    transition: opacity var(--transition-speed);
+}
+
+.footer-content:hover {
+    opacity: 1;
+}
+
+.footer-logo {
+    height: 70px;
+    /* Reduced from 100px */
+    width: auto;
+    object-fit: contain;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
